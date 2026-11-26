@@ -15,10 +15,13 @@ header:
 type: null
 kinematics_convention: null
 kinematics:
+    # Legacy YAML scalar shape.
     joint:
         proximal: {}
         distal: {}
     link: {}
+# File-format scalar shape for legacy YAML. The initializer wraps this into
+# module.actuator_data[0]; JSON compound files put one control block in each joints[*].control_parameters.
 actuator_data:
     zero_offset: null
     type: null
@@ -63,8 +66,10 @@ collision:
     body_1: []
     body_2: []
 flange_size: {}
+# Runtime: module.xbot_gz is a list, but legacy YAML authors keep this scalar block.
 xbot_gz: null
 joint_gripper_adapter: null
+# Runtime: module.CentAcESC is a list, but legacy YAML authors keep this scalar block.
 CentAcESC:
     control_mode: null
     pid:
